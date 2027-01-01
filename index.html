@@ -52,8 +52,20 @@
   var help = document.getElementById('help');
   function hide() { help.hidden = true; }
   document.getElementById('hide').onclick = hide;
-  // لا يمكن معرفة إن ظهر خطأ قوقل داخل الإطار، فنبقي الرابط مدة كافية ثم نخفيه
-  setTimeout(hide, 15000);
+  // مؤقت: قياسات لمعرفة سبب الفراغ أسفل الشاشة في الآيفون. يبقى حتى يُغلق بالزر
+  setTimeout(function () {
+    var probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;top:0;height:100vh;width:0';
+    document.body.appendChild(probe);
+    var app = document.getElementById('app'), s = getComputedStyle(app);
+    var line = document.createElement('div');
+    line.dir = 'ltr';
+    line.textContent = 'M2 ' + (navigator.standalone ? 'app' : 'web') + ' | screen ' + screen.height + ' | inner ' + innerHeight +
+      ' | vh ' + probe.offsetHeight + ' | box ' + Math.round(app.getBoundingClientRect().bottom) +
+      ' | safe ' + parseInt(s.paddingTop, 10) + '/' + parseInt(s.paddingBottom, 10);
+    help.appendChild(line);
+    probe.remove();
+  }, 1500);
 
   // تحفظ رمز تذكّر الجهاز للموقع المعروض داخل الإطار، لأن تخزين الإطار نفسه لا يدوم
   var frame = document.querySelector('iframe');
