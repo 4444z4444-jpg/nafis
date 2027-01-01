@@ -32,6 +32,10 @@
   iframe{position:relative;display:block;width:100%;height:100%;border:0}
   /* احتياط: الأسفل بلون شريط التنقل */
   #app::after{content:"";position:absolute;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom);background:var(--card)}
+  /* الآيفون: الشريط داخل الإطار يترك هامشه بنفسه، ولون أعلى الشاشة يطابق الترويسة */
+  .ios-app #app{padding-top:max(0px,calc(env(safe-area-inset-top) - 8px));padding-bottom:0;
+    background:linear-gradient(90deg,#123f35,#1f7060 89%,#237763)}
+  .ios-app #app::after{display:none}
 </style>
 </head>
 <body>
@@ -52,20 +56,7 @@
   var help = document.getElementById('help');
   function hide() { help.hidden = true; }
   document.getElementById('hide').onclick = hide;
-  // مؤقت: قياسات لمعرفة سبب الفراغ أسفل الشاشة في الآيفون. يبقى حتى يُغلق بالزر
-  setTimeout(function () {
-    var probe = document.createElement('div');
-    probe.style.cssText = 'position:fixed;top:0;height:100vh;width:0';
-    document.body.appendChild(probe);
-    var app = document.getElementById('app'), s = getComputedStyle(app);
-    var line = document.createElement('div');
-    line.dir = 'ltr';
-    line.textContent = 'M2 ' + (navigator.standalone ? 'app' : 'web') + ' | screen ' + screen.height + ' | inner ' + innerHeight +
-      ' | vh ' + probe.offsetHeight + ' | box ' + Math.round(app.getBoundingClientRect().bottom) +
-      ' | safe ' + parseInt(s.paddingTop, 10) + '/' + parseInt(s.paddingBottom, 10);
-    help.appendChild(line);
-    probe.remove();
-  }, 1500);
+  setTimeout(hide, 15000);
 
   // تحفظ رمز تذكّر الجهاز للموقع المعروض داخل الإطار، لأن تخزين الإطار نفسه لا يدوم
   var frame = document.querySelector('iframe');
