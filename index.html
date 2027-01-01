@@ -25,6 +25,9 @@
   #help button{margin-inline-start:12px;border:0;background:none;color:#fff;font:inherit;padding:4px 10px;cursor:pointer}
   #help[hidden]{display:none}
   #box{position:relative;flex:1;min-height:0;background:var(--bg)}
+  /* أيقونة الشاشة الرئيسية في الآيفون: 100% أقصر من الشاشة، و100vh هي الشاشة كاملة */
+  .ios-app,.ios-app body{height:100vh}
+  .ios-app #app{bottom:auto;height:100vh;box-sizing:border-box}
   #wait{position:absolute;top:40%;left:0;right:0;text-align:center}
   iframe{position:relative;display:block;width:100%;height:100%;border:0}
   /* احتياط: الأسفل بلون شريط التنقل */
@@ -45,6 +48,7 @@
   </div>
 </div>
 <script>
+  if (navigator.standalone) document.documentElement.className = 'ios-app';
   var help = document.getElementById('help');
   function hide() { help.hidden = true; }
   document.getElementById('hide').onclick = hide;
