@@ -50,6 +50,28 @@
   document.getElementById('hide').onclick = hide;
   // لا يمكن معرفة إن ظهر خطأ قوقل داخل الإطار، فنبقي الرابط مدة كافية ثم نخفيه
   setTimeout(hide, 15000);
+
+  // تحفظ رمز تذكّر الجهاز للموقع المعروض داخل الإطار، لأن تخزين الإطار نفسه لا يدوم
+  var frame = document.querySelector('iframe');
+  function ours(w) { // لا نرد إلا على نافذة داخل إطارنا
+    for (var i = 0; w && i < 5; i++) {
+      if (w === frame.contentWindow) return true;
+      if (w === w.parent) break;
+      w = w.parent;
+    }
+    return false;
+  }
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !e.data || !ours(e.source)) return;
+    try {
+      if (e.data.nafis === 'load')
+        e.source.postMessage({ nafis: 'token', token: localStorage.getItem('remember') || '' }, e.origin);
+      else if (e.data.nafis === 'save') {
+        if (e.data.token) localStorage.setItem('remember', String(e.data.token));
+        else localStorage.removeItem('remember');
+      }
+    } catch (err) {} // التصفح الخاص قد يمنع الحفظ
+  });
 </script>
 </body>
 </html>
